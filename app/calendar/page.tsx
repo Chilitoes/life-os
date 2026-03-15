@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/Sidebar";
 import UniversalInput from "@/components/UniversalInput";
 import {
   useTasks,
@@ -90,10 +89,8 @@ export default function CalendarPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 overflow-auto">
-        <div className="border-b border-bg-border px-8 py-6">
+    <div className="flex-1 overflow-auto">
+        <div className="border-b border-bg-border px-4 md:px-8 py-4 md:py-6">
           <div className="max-w-5xl mx-auto">
             <h1 className="text-xl font-semibold text-text-primary mb-1">Calendar</h1>
             <p className="text-text-muted text-sm mb-5">{events.length} events tracked</p>
@@ -101,7 +98,7 @@ export default function CalendarPage() {
           </div>
         </div>
 
-        <div className="max-w-5xl mx-auto px-8 py-6">
+        <div className="max-w-5xl mx-auto px-4 md:px-8 py-4 md:py-6">
           <div className="grid md:grid-cols-3 gap-6">
             {/* Calendar */}
             <div className="md:col-span-2 card">
@@ -266,7 +263,6 @@ export default function CalendarPage() {
             </div>
           </div>
         </div>
-      </main>
     </div>
   );
 }

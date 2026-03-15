@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/Sidebar";
 import UniversalInput from "@/components/UniversalInput";
 import {
   useTasks,
@@ -92,10 +91,8 @@ export default function GoalsPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 overflow-auto">
-        <div className="border-b border-bg-border px-8 py-6">
+    <div className="flex-1 overflow-auto">
+        <div className="border-b border-bg-border px-4 md:px-8 py-4 md:py-6">
           <div className="max-w-3xl mx-auto">
             <h1 className="text-xl font-semibold text-text-primary mb-1">Goals</h1>
             <p className="text-text-muted text-sm mb-5">
@@ -105,16 +102,16 @@ export default function GoalsPage() {
           </div>
         </div>
 
-        <div className="max-w-3xl mx-auto px-8 py-6 space-y-6">
+        <div className="max-w-3xl mx-auto px-4 md:px-8 py-4 md:py-6 space-y-4 md:space-y-6">
           {/* Header */}
           <div className="flex items-center justify-between">
             <h2 className="font-medium text-text-primary">Active Goals</h2>
             <button
               onClick={() => setShowForm(true)}
-              className="btn-primary flex items-center gap-2 text-sm"
+              className="btn-primary flex items-center gap-2 text-sm flex-shrink-0"
             >
               <Plus size={14} />
-              New Goal
+              <span className="hidden sm:inline">New Goal</span>
             </button>
           </div>
 
@@ -220,7 +217,6 @@ export default function GoalsPage() {
             </div>
           )}
         </div>
-      </main>
     </div>
   );
 }

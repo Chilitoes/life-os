@@ -1,7 +1,6 @@
 "use client";
 
 import { format } from "date-fns";
-import Sidebar from "@/components/Sidebar";
 import UniversalInput from "@/components/UniversalInput";
 import {
   useTasks,
@@ -71,17 +70,14 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-
-      <main className="flex-1 overflow-auto">
+    <div className="flex-1 overflow-auto">
         {/* Header */}
-        <div className="border-b border-bg-border px-8 py-6">
+        <div className="border-b border-bg-border px-4 md:px-8 py-4 md:py-6">
           <div className="max-w-5xl mx-auto">
             <div className="mb-1 text-text-muted text-sm">
               {format(new Date(), "EEEE, MMMM d, yyyy")}
             </div>
-            <h1 className="text-2xl font-semibold text-text-primary mb-6">
+            <h1 className="text-xl md:text-2xl font-semibold text-text-primary mb-5">
               {greeting()} 👋
             </h1>
 
@@ -91,7 +87,7 @@ export default function Dashboard() {
         </div>
 
         {/* Dashboard Grid */}
-        <div className="max-w-5xl mx-auto px-8 py-6 space-y-6">
+        <div className="max-w-5xl mx-auto px-4 md:px-8 py-4 md:py-6 space-y-4 md:space-y-6">
 
           {/* Stats Row */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -342,7 +338,6 @@ export default function Dashboard() {
           )}
 
         </div>
-      </main>
     </div>
   );
 }

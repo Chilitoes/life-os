@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/Sidebar";
 import UniversalInput from "@/components/UniversalInput";
 import {
   useTasks,
@@ -65,10 +64,8 @@ export default function TasksPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 overflow-auto">
-        <div className="border-b border-bg-border px-8 py-6">
+    <div className="flex-1 overflow-auto">
+        <div className="border-b border-bg-border px-4 md:px-8 py-4 md:py-6">
           <div className="max-w-4xl mx-auto">
             <h1 className="text-xl font-semibold text-text-primary mb-1">Tasks</h1>
             <p className="text-text-muted text-sm mb-5">
@@ -79,9 +76,9 @@ export default function TasksPage() {
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto px-8 py-6">
+        <div className="max-w-4xl mx-auto px-4 md:px-8 py-4 md:py-6">
           {/* Filters */}
-          <div className="flex items-center gap-2 mb-6">
+          <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-1 -mx-1 px-1">
             {(["all", "today", "overdue", "done"] as Filter[]).map((f) => (
               <button
                 key={f}
@@ -104,10 +101,10 @@ export default function TasksPage() {
             ))}
             <button
               onClick={() => setShowForm(true)}
-              className="ml-auto btn-primary flex items-center gap-2 text-sm"
+              className="ml-auto btn-primary flex items-center gap-2 text-sm flex-shrink-0"
             >
               <Plus size={14} />
-              Add Task
+              <span className="hidden sm:inline">Add Task</span>
             </button>
           </div>
 
@@ -171,7 +168,6 @@ export default function TasksPage() {
             <TaskList tasks={filtered} onUpdate={updateTask} onDelete={deleteTask} />
           )}
         </div>
-      </main>
     </div>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/Sidebar";
 import UniversalInput from "@/components/UniversalInput";
 import {
   useTasks,
@@ -53,10 +52,8 @@ export default function HabitsPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 overflow-auto">
-        <div className="border-b border-bg-border px-8 py-6">
+    <div className="flex-1 overflow-auto">
+        <div className="border-b border-bg-border px-4 md:px-8 py-4 md:py-6">
           <div className="max-w-3xl mx-auto">
             <h1 className="text-xl font-semibold text-text-primary mb-1">Habits</h1>
             <p className="text-text-muted text-sm mb-5">{habits.length} habits tracked</p>
@@ -64,7 +61,7 @@ export default function HabitsPage() {
           </div>
         </div>
 
-        <div className="max-w-3xl mx-auto px-8 py-6 space-y-6">
+        <div className="max-w-3xl mx-auto px-4 md:px-8 py-4 md:py-6 space-y-4 md:space-y-6">
           {/* Summary */}
           <div className="grid grid-cols-3 gap-4">
             <div className="card text-center">
@@ -88,10 +85,10 @@ export default function HabitsPage() {
             <h2 className="font-medium text-text-primary">Today — {format(new Date(), "MMMM d")}</h2>
             <button
               onClick={() => setShowForm(true)}
-              className="btn-primary flex items-center gap-2 text-sm"
+              className="btn-primary flex items-center gap-2 text-sm flex-shrink-0"
             >
               <Plus size={14} />
-              Add Habit
+              <span className="hidden sm:inline">Add Habit</span>
             </button>
           </div>
 
@@ -152,7 +149,6 @@ export default function HabitsPage() {
             </div>
           )}
         </div>
-      </main>
     </div>
   );
 }

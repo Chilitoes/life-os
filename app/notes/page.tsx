@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/Sidebar";
 import UniversalInput from "@/components/UniversalInput";
 import {
   useTasks,
@@ -77,10 +76,8 @@ export default function NotesPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 overflow-auto">
-        <div className="border-b border-bg-border px-8 py-6">
+    <div className="flex-1 overflow-auto">
+        <div className="border-b border-bg-border px-4 md:px-8 py-4 md:py-6">
           <div className="max-w-4xl mx-auto">
             <h1 className="text-xl font-semibold text-text-primary mb-1">Notes</h1>
             <p className="text-text-muted text-sm mb-5">{notes.length} notes · {allTags.length} tags</p>
@@ -88,7 +85,7 @@ export default function NotesPage() {
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto px-8 py-6 space-y-5">
+        <div className="max-w-4xl mx-auto px-4 md:px-8 py-4 md:py-6 space-y-4 md:space-y-5">
           {/* Search + Add */}
           <div className="flex gap-3">
             <div className="flex-1 relative">
@@ -105,7 +102,7 @@ export default function NotesPage() {
               className="btn-primary flex items-center gap-2 text-sm flex-shrink-0"
             >
               <Plus size={14} />
-              New Note
+              <span className="hidden sm:inline">New Note</span>
             </button>
           </div>
 
@@ -205,7 +202,6 @@ export default function NotesPage() {
             </div>
           )}
         </div>
-      </main>
     </div>
   );
 }

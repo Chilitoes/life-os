@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Sidebar from "@/components/Sidebar";
 import UniversalInput from "@/components/UniversalInput";
 import {
   useTasks,
@@ -115,10 +114,8 @@ export default function ExpensesPage() {
   };
 
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="flex-1 overflow-auto">
-        <div className="border-b border-bg-border px-8 py-6">
+    <div className="flex-1 overflow-auto">
+        <div className="border-b border-bg-border px-4 md:px-8 py-4 md:py-6">
           <div className="max-w-4xl mx-auto">
             <h1 className="text-xl font-semibold text-text-primary mb-1">Expenses</h1>
             <p className="text-text-muted text-sm mb-5">{expenses.length} total transactions</p>
@@ -126,7 +123,7 @@ export default function ExpensesPage() {
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto px-8 py-6 space-y-6">
+        <div className="max-w-4xl mx-auto px-4 md:px-8 py-4 md:py-6 space-y-4 md:space-y-6">
           {/* Month Selector */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -138,18 +135,18 @@ export default function ExpensesPage() {
             </div>
             <button
               onClick={() => setShowForm(true)}
-              className="btn-primary flex items-center gap-2 text-sm"
+              className="btn-primary flex items-center gap-2 text-sm flex-shrink-0"
             >
               <Plus size={14} />
-              Add Expense
+              <span className="hidden sm:inline">Add Expense</span>
             </button>
           </div>
 
           {/* Summary Cards */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-3 gap-2 md:gap-4">
             <div className="card">
               <p className="section-title">Total Spent</p>
-              <p className="text-2xl font-bold text-text-primary">${total.toFixed(2)}</p>
+              <p className="text-lg md:text-2xl font-bold text-text-primary">${total.toFixed(2)}</p>
               {diffPct && (
                 <p className={`text-xs mt-1 flex items-center gap-1 ${diff > 0 ? "text-status-danger" : "text-status-success"}`}>
                   {diff > 0 ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
@@ -159,7 +156,7 @@ export default function ExpensesPage() {
             </div>
             <div className="card">
               <p className="section-title">Transactions</p>
-              <p className="text-2xl font-bold text-text-primary">{monthExpenses.length}</p>
+              <p className="text-lg md:text-2xl font-bold text-text-primary">{monthExpenses.length}</p>
               <p className="text-xs text-text-muted mt-1">
                 Avg ${monthExpenses.length ? (total / monthExpenses.length).toFixed(2) : "0"} each
               </p>
@@ -291,7 +288,6 @@ export default function ExpensesPage() {
             )}
           </div>
         </div>
-      </main>
     </div>
   );
 }

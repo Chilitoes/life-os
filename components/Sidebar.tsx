@@ -11,6 +11,7 @@ import {
   FileText,
   Target,
   Sparkles,
+  X,
 } from "lucide-react";
 import { clsx } from "clsx";
 
@@ -24,13 +25,28 @@ const navItems = [
   { href: "/goals", label: "Goals", icon: Target },
 ];
 
-export default function Sidebar() {
+interface Props {
+  isOpen?: boolean;
+  onClose?: () => void;
+}
+
+export default function Sidebar({ isOpen = false, onClose }: Props) {
   const pathname = usePathname();
 
   return (
-    <aside className="w-56 min-h-screen bg-bg-card border-r border-bg-border flex flex-col flex-shrink-0">
+    <aside
+      className={clsx(
+        "flex flex-col flex-shrink-0 bg-bg-card border-r border-bg-border",
+        // Mobile: fixed overlay drawer
+        "fixed inset-y-0 left-0 z-50 w-72 transition-transform duration-300 ease-in-out",
+        // Desktop: static in flex row, always visible
+        "md:relative md:w-56 md:z-auto md:translate-x-0 md:min-h-screen",
+        // Mobile toggle
+        isOpen ? "translate-x-0" : "-translate-x-full"
+      )}
+    >
       {/* Logo */}
-      <div className="px-5 py-5 border-b border-bg-border">
+      <div className="px-5 py-5 border-b border-bg-border flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
             <Sparkles size={16} className="text-white" />
@@ -40,6 +56,14 @@ export default function Sidebar() {
             <div className="text-text-muted text-[10px] leading-tight">Personal System</div>
           </div>
         </div>
+        {/* Close button — mobile only */}
+        <button
+          onClick={onClose}
+          className="md:hidden w-8 h-8 flex items-center justify-center rounded-lg hover:bg-bg-hover text-text-muted hover:text-text-primary transition-colors"
+          aria-label="Close menu"
+        >
+          <X size={18} />
+        </button>
       </div>
 
       {/* Navigation */}
@@ -51,8 +75,9 @@ export default function Sidebar() {
             <Link
               key={href}
               href={href}
+              onClick={onClose}
               className={clsx(
-                "flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-all",
+                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all",
                 active
                   ? "bg-accent/20 text-accent"
                   : "text-text-secondary hover:text-text-primary hover:bg-bg-hover"
@@ -71,7 +96,7 @@ export default function Sidebar() {
       {/* Footer */}
       <div className="px-4 py-4 border-t border-bg-border">
         <div className="text-text-muted text-[10px] text-center">
-          Powered by Claude AI
+          Powered by Local AI
         </div>
       </div>
     </aside>
